@@ -140,7 +140,13 @@ document.querySelector('#obras').addEventListener('click', event => {
   if (!button) return;
   const card = button.closest('#track figure');
 
-  if (button.matches('[data-detail], [data-consult]')) {
+  if (button.matches('[data-detail]') && card) {
+    const title = card.querySelector('h3').textContent;
+    const slug = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    location.href = 'producto.html?id=' + encodeURIComponent(slug);
+    return;
+  }
+  if (button.matches('[data-consult]') && card) {
     const title = card.querySelector('h3').textContent;
     const description = button.matches('[data-detail]')
       ? card.querySelector('.product-description').textContent
