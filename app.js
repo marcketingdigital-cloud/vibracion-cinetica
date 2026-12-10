@@ -124,6 +124,9 @@ let catalogTrigger;
 
 function openCatalogDialog(trigger, title, description, info, inquiry) {
   catalogTrigger = trigger;
+  catalogDialog.querySelector('.vc-inquiry-image')?.remove();
+  const item = catalogProducts.find(p => p.title === title);
+  if (item) { const photo = document.createElement('img'); photo.className = 'vc-inquiry-image'; photo.src = 'assets/referencia/' + item.image; photo.alt = item.alt + ' (imagen ilustrativa)'; photo.style.cssText = 'display:block;width:100%;max-height:180px;object-fit:contain;border-radius:12px;margin:0 0 12px'; catalogTitle.before(photo); }
   catalogTitle.textContent = title;
   catalogDescription.textContent = description;
   catalogInfo.textContent = info;
@@ -143,17 +146,17 @@ document.querySelector('#obras').addEventListener('click', event => {
   if (button.matches('[data-detail]') && card) {
     const title = card.querySelector('h3').textContent;
     const slug = title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    location.href = 'producto.html?id=' + encodeURIComponent(slug);
+    location.href = 'producto-' + encodeURIComponent(slug) + '.html';
     return;
   }
   if (button.matches('[data-consult]') && card) {
     const title = card.querySelector('h3').textContent;
     const description = button.matches('[data-detail]')
       ? card.querySelector('.product-description').textContent
-      : `Mencioná «${title}» al consultar por el canal disponible.`;
+      : card.querySelector('.product-description').textContent;
     const price = card.querySelector('.product-price strong').textContent;
     const priceType = card.querySelector('.product-price span').textContent;
-    openCatalogDialog(button, title, description, `${price} · ${priceType}. Disponibilidad y pago por confirmar.`, `Hola Jorge, vi ${title} en Vibración Cinética y me interesa adquirirlo. ${price} (${priceType}). ¿Podrías confirmarme disponibilidad, precio final, formas de pago y opciones de envío?`);
+    openCatalogDialog(button, title, description, `${price} · ${priceType}. Disponibilidad y pago por confirmar.`, vcProductInquiry(catalogProducts.find(p => p.title === title)));
   }
   if (button.matches('[data-payment]')) {
     openCatalogDialog(button, 'Medios de pago', 'Consultá por los medios de pago disponibles.', 'Yape y otros medios están por confirmar. La galería no procesa pagos.');
