@@ -1,10 +1,16 @@
 /* P01 · Andean Kinetic Glow. Shared sections keep the styles in style.css. */
+:root {
+  --p01-nav-height: 66px;
+  --p01-nav-border: 1px;
+}
+
 header {
+  border-bottom-width: var(--p01-nav-border);
   background: linear-gradient(105deg, #080f24, #0c1429 70%, #111226);
 }
 
 .nav {
-  min-height: 66px;
+  min-height: var(--p01-nav-height);
 }
 
 .brand img {
@@ -35,6 +41,8 @@ header {
 .hero {
   --night: #090f25;
   isolation: isolate;
+  min-height: calc(100svh - var(--p01-nav-height) - var(--p01-nav-border));
+  min-height: calc(100dvh - var(--p01-nav-height) - var(--p01-nav-border));
   border-bottom: 0;
   background:
     radial-gradient(ellipse at 68% 20%, #7c422e9c, transparent 46%),
@@ -281,25 +289,34 @@ header {
 }
 
 @media (max-width: 640px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(8px, 1.6dvh, 14px);
+    padding-block: 12px max(12px, calc(70dvh - 435px));
+  }
+
   .hero :is(.hero-grid, .quick) {
     width: calc(100% - 24px);
+    margin-block: 0;
   }
 
   .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
-    align-items: start;
-    padding-top: 8px;
+    align-items: center;
   }
 
   .hero-grid::before {
-    inset: 0;
+    inset: -8% 0;
     opacity: .15;
+    mask-image: radial-gradient(ellipse at 62% 50%, #000 20%, transparent 74%);
   }
 
   .hero-copy {
-    align-self: start;
-    padding: 12px 3px 18px 0;
+    align-self: center;
+    padding: 4px 3px 4px 0;
   }
 
   .hero .eyebrow {
@@ -346,7 +363,7 @@ header {
   }
 
   .hero-image {
-    align-self: start;
+    align-self: center;
     margin-right: -12px;
   }
 
@@ -355,7 +372,7 @@ header {
     max-height: none;
     mask-image:
       linear-gradient(90deg, transparent, #000 12%),
-      linear-gradient(0deg, transparent, #000 8% 97%, transparent);
+      linear-gradient(0deg, transparent, #000 8% 96%, transparent);
   }
 
   .trail-edge {
@@ -364,10 +381,11 @@ header {
 
   .hero .quick {
     row-gap: 8px;
+    padding-bottom: 0;
   }
 
   .hero .quick > :is(a, button) {
-    min-height: 90px;
+    min-height: clamp(90px, 13dvh, 112px);
     font-size: clamp(.75rem, 3.2vw, 1rem);
   }
 
