@@ -51,3 +51,7 @@ function catalogCard(product, index, isGrid) {
     </figcaption>`;
   return card;
 }
+
+function vcProductSlug(p) { return p.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function vcProductUrl(p) { return 'https://marcketingdigital-cloud.github.io/vibracion-cinetica/producto-' + vcProductSlug(p) + '.html'; }
+function vcProductInquiry(p) { return ['Hola Jorge, me interesa esta pieza de Vibración Cinética:', '', '*' + p.title + '*', p.description, 'S/ ' + p.price + ' · ' + p.priceLabel, '', '¿Podrías confirmarme disponibilidad, pago y envío?', '', 'Ficha del producto:', vcProductUrl(p)].join('\n'); }
