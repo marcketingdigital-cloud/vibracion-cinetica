@@ -19,37 +19,97 @@
     <div class="intro">
       <p class="eyebrow">OBRAS DESTACADAS <span></span></p>
       <h2 id="works-title">Arte que <em>Vibra</em></h2>
-      <p>Una espiral guía la mirada. Una faceta devuelve la luz en colores. Recorré cuatro formas de mirar el movimiento.</p>
+      <p>Descubrí piezas, luces y objetos cinéticos inspirados en el viaje.</p>
       <a class="btn gradient" href="#galeria">Recorrer las piezas →</a>
     </div>
-    <div class="gallery" id="galeria" role="region" aria-roledescription="carrusel" aria-label="Obras ilustrativas" tabindex="0">
+    <div class="catalog-services" aria-label="Canales y medios de pago">
+      <a href="https://www.tiktok.com/@vibracion_cinetica" target="_blank" rel="noopener">♪ TikTok LIVE</a>
+      <button type="button" data-payment>Yape · por confirmar</button>
+      <button type="button" data-payment>Otros pagos</button>
+    </div>
+    <div class="catalog-heading">
+      <h3>Catálogo de <em>piezas</em></h3>
+      <div class="catalog-filters" role="group" aria-label="Filtrar piezas">
+        <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filter="kits" aria-pressed="false">Kits</button>
+        <button type="button" data-filter="esculturas" aria-pressed="false">Esculturas</button>
+        <button type="button" data-filter="lamparas" aria-pressed="false">Lámparas</button>
+        <button type="button" data-filter="decoracion" aria-pressed="false">Decoración</button>
+      </div>
+    </div>
+    <div class="gallery" id="galeria" role="region" aria-roledescription="carrusel" aria-label="Piezas destacadas" tabindex="0">
       <div class="track" id="track">
-        <figure data-card="0" data-active="true">
-          <img src="assets/referencia/obra1-galeria.webp" alt="Estructura circular de metal frente a un atardecer">
-          <figcaption><h3>Escultura circular</h3><p>Seguí las varillas desde el centro hasta el borde. Su ritmo hace que la mirada gire con la pieza.</p></figcaption>
+        <figure data-category="kits lamparas" data-active="true">
+          <img src="assets/referencia/obra1-galeria.webp" alt="Escultura circular de la referencia visual">
+          <figcaption>
+            <h3>Kit Espiral Cinético</h3>
+            <p class="product-description">Espiral, esfera decorativa, base LED de madera y lámpara.</p>
+            <p class="product-price"><strong>S/ 40</strong> <span>Precio piloto informado</span></p>
+            <div class="product-actions">
+              <button class="btn gradient" type="button" data-detail>Ver producto</button>
+              <button class="btn consult" type="button" data-consult>Consultar</button>
+            </div>
+          </figcaption>
         </figure>
-        <figure data-card="1">
-          <img src="assets/referencia/obra2.webp" alt="Péndulo suspendido con reflejos de varios colores">
-          <figcaption><h3>Péndulo facetado</h3><p>En una misma silueta conviven reflejos cálidos y fríos. Fijate cómo cada cara recoge un color distinto.</p></figcaption>
-        </figure>
-        <figure data-card="2">
+        <figure data-category="esculturas" data-active="false">
           <img src="assets/referencia/obra3.webp" alt="Escultura metálica de pétalos abiertos">
-          <figcaption><h3>Flor cinética</h3><p>Los pétalos de metal se abren desde un centro común. El contraste de sus caras marca el ritmo de la flor.</p></figcaption>
+          <figcaption>
+            <h3>Flor Cinética Solar</h3>
+            <p class="product-description">Pétalos metálicos que recogen la luz en distintos ángulos.</p>
+            <p class="product-price"><strong>S/ 50</strong> <span>Precio de referencia</span></p>
+            <div class="product-actions">
+              <button class="btn gradient" type="button" data-detail>Ver producto</button>
+              <button class="btn consult" type="button" data-consult>Consultar</button>
+            </div>
+          </figcaption>
         </figure>
-        <figure data-card="3">
-          <img src="assets/referencia/obra4-galeria.webp" alt="Serie de arcos suspendidos alineados hacia el fondo">
-          <figcaption><h3>Órbitas concéntricas</h3><p>Los arcos enmarcan el horizonte uno dentro de otro. La repetición lleva la mirada hacia el fondo.</p></figcaption>
+        <figure data-category="decoracion" data-active="false">
+          <img src="assets/referencia/obra2.webp" alt="Péndulo suspendido con reflejos de colores">
+          <figcaption>
+            <h3>Prisma Cinético</h3>
+            <p class="product-description">Un prisma facetado que multiplica los reflejos y colores.</p>
+            <p class="product-price"><strong>S/ 35</strong> <span>Precio de referencia</span></p>
+            <div class="product-actions">
+              <button class="btn gradient" type="button" data-detail>Ver producto</button>
+              <button class="btn consult" type="button" data-consult>Consultar</button>
+            </div>
+          </figcaption>
+        </figure>
+        <figure data-category="esculturas decoracion" data-active="false">
+          <img src="assets/referencia/obra4-galeria.webp" alt="Serie de arcos alineados hacia el horizonte">
+          <figcaption>
+            <h3>Arco Cinético</h3>
+            <p class="product-description">Arcos concéntricos que enmarcan el paisaje y atraen la mirada.</p>
+            <p class="product-price"><strong>S/ 60</strong> <span>Precio de referencia</span></p>
+            <div class="product-actions">
+              <button class="btn gradient" type="button" data-detail>Ver producto</button>
+              <button class="btn consult" type="button" data-consult>Consultar</button>
+            </div>
+          </figcaption>
         </figure>
       </div>
       <div class="gallery-controls">
-        <button class="arrow prev" id="prev" type="button" aria-label="Obra anterior">‹</button>
-        <div class="dots" id="dots" role="group" aria-label="Elegir obra"></div>
-        <button class="arrow next" id="next" type="button" aria-label="Obra siguiente">›</button>
+        <button class="arrow prev" id="prev" type="button" aria-label="Pieza anterior">‹</button>
+        <div class="dots" id="dots" role="group" aria-label="Elegir pieza"></div>
+        <button class="arrow next" id="next" type="button" aria-label="Pieza siguiente">›</button>
       </div>
-      <p class="note">Imágenes ilustrativas de referencia. Catálogo por confirmar.</p>
-      <p id="carouselStatus" class="sr" aria-live="polite"></p>
+      <p class="note">Imágenes ilustrativas. Precios, disponibilidad y medios de pago sujetos a confirmación.</p>
+      <p id="carouselStatus" class="sr" role="status"></p>
+    </div>
+    <div class="catalog-custom">
+      <p>¿Buscás una pieza inspirada en tu espacio o en un viaje especial?</p>
+      <button class="btn consult" type="button" data-custom>Consultar por una pieza personalizada</button>
     </div>
   </div>
+  <dialog class="catalog-dialog" id="catalog-dialog" aria-labelledby="catalog-dialog-title">
+    <h2 id="catalog-dialog-title"></h2>
+    <p id="catalog-dialog-description"></p>
+    <p id="catalog-dialog-info"></p>
+    <div class="product-actions">
+      <a class="btn consult" href="https://www.tiktok.com/@vibracion_cinetica" target="_blank" rel="noopener">Ir al perfil de TikTok ↗</a>
+      <form method="dialog"><button class="btn outline" type="submit">Cerrar</button></form>
+    </div>
+  </dialog>
 </section>
 <section class="section experiences shell" id="experiencias"><article class="experience card"><img data-vc-asset="taller" alt="Retrato conceptual seleccionado: proceso de creación de un espiral con esfera y base luminosa"><div><h2>Arte, creación<br>y encuentros</h2><p>Creación, viajes, procesos y encuentros con la comunidad.</p><a class="btn gradient" href="https://www.tiktok.com/@vibracion_cinetica" target="_blank" rel="noopener">♪ Ver en TikTok →</a></div></article><article class="event card"><div><p class="eyebrow">◇ Próxima experiencia</p><h2>Cusco Cinético</h2><p>Arte · Cultura · Territorio</p><button class="btn gradient" disabled>Reservar tu lugar →</button><p class="note">Fecha y reserva por confirmar.</p></div></article></section>
 <section class="section travel shell" id="bitacora"><div class="intro"><p class="eyebrow">RUTAS DE INSPIRACIÓN <span></span></p><h2>Viajes que<br> <em>Alimentan<br> el Arte</em></h2><p>Recorridos, paisajes y culturas que transforman cada obra.</p></div><div class="destinations"><article class="destination" style="--photo:url('assets/referencia/cusco.webp')"><button data-place="Cusco" data-story="Historia y energía: el encuentro entre arte y territorio."><strong>⌖ Cusco</strong><span>Historia y energía <b>→</b></span></button></article><article class="destination" style="--photo:url('assets/referencia/valle.webp')"><button data-place="Valle Sagrado" data-story="Geometría viva: formas del paisaje como inspiración visual."><strong>⌖ Valle Sagrado</strong><span>Geometría viva <b>→</b></span></button></article><article class="destination" style="--photo:url('assets/referencia/machu.webp')"><button data-place="Machu Picchu" data-story="Conexión ancestral: paisaje y memoria cultural como ejes de la propuesta artística."><strong>⌖ Machu Picchu</strong><span>Conexión ancestral <b>→</b></span></button></article><p class="note">Recortes ilustrativos de la referencia visual. Relatos completos pendientes de validación.</p></div></section>
