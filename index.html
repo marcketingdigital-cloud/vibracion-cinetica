@@ -120,7 +120,7 @@ contact.classList.add('gix-contact');contact.classList.toggle('is-wa',wa);
 if(!wa)contact.innerHTML=icons.tiktok+'Continuar en TikTok '+icons.arrow;
 if(trigger.matches('[data-consult]')){
 const title=trigger.closest('figure').querySelector('h3').textContent;
-dialog.querySelector('#catalog-dialog-description').textContent='¿Te imaginás esta pieza en tu espacio? Consultá por '+title+' y confirmá disponibilidad, precio final y forma de pago.';
+dialog.querySelector('#catalog-dialog-description').textContent=trigger.closest('figure').querySelector('.product-description').textContent;
 if(!wa){dialog.querySelector('#catalog-dialog-info').textContent+=' WhatsApp aún no está habilitado; podés visitar el perfil de Jorge en TikTok.';}
 
 }
