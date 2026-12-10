@@ -2,8 +2,8 @@
 
 const catalogConfig = {
   tiktok: 'https://www.tiktok.com/@vibracion_cinetica',
-  // Set only after the merchant confirms the international phone number.
-  whatsapp: null
+  // Commercial WhatsApp authorized by the project owner.
+  whatsapp: '51935256776'
 };
 
 const catalogProducts = [
