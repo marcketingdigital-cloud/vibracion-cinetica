@@ -546,6 +546,11 @@ header {
   margin: 0;
 }
 
+.gallery-controls .dots button {
+  width: 44px;
+  height: 44px;
+}
+
 @media (max-width: 850px) {
   .works-grid {
     grid-template-columns: minmax(0, 1fr);
