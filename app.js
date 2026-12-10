@@ -109,16 +109,28 @@ const catalogDescription = document.querySelector('#catalog-dialog-description')
 const catalogInfo = document.querySelector('#catalog-dialog-info');
 const catalogContact = catalogDialog.querySelector('[data-catalog-contact]');
 const whatsapp = /^[1-9]\d{7,14}$/.test(catalogConfig.whatsapp) ? catalogConfig.whatsapp : null;
+const whatsappIcon = '<svg class="vc-wa-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2a9.84 9.84 0 0 0-8.54 14.73L2 22l5.41-1.42A9.85 9.85 0 1 0 12.04 2Zm0 17.95a8.1 8.1 0 0 1-4.12-1.12l-.3-.18-3.21.84.86-3.13-.2-.32a8.12 8.12 0 1 1 6.97 3.91Zm4.45-6.06c-.24-.12-1.45-.72-1.68-.8-.23-.08-.39-.12-.55.12-.16.24-.63.8-.78.96-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.97-1.22a7.4 7.4 0 0 1-1.36-1.69c-.14-.24-.01-.37.11-.49.11-.11.24-.29.37-.43.12-.14.16-.24.24-.41.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.43.06-.66.3-.23.24-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.65 4.2 3.71.59.25 1.04.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.45-.6 1.66-1.17.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28Z"/></svg>';
+if (whatsapp) {
+  const quick = document.createElement('a');
+  quick.className = 'vc-wa-float';
+  quick.href = 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent('Hola Jorge, vi Vibración Cinética y quisiera consultar por tus obras.');
+  quick.target = '_blank';
+  quick.rel = 'noopener noreferrer';
+  quick.setAttribute('aria-label','Consultar a Jorge por WhatsApp (abre una nueva pestaña)');
+  quick.innerHTML = whatsappIcon + '<span>WhatsApp</span>';
+  document.body.append(quick);
+}
 let catalogTrigger;
 
-function openCatalogDialog(trigger, title, description, info) {
+function openCatalogDialog(trigger, title, description, info, inquiry) {
   catalogTrigger = trigger;
   catalogTitle.textContent = title;
   catalogDescription.textContent = description;
   catalogInfo.textContent = info;
-  const message = encodeURIComponent(`Hola, quisiera consultar por: ${title}.`);
+  const message = encodeURIComponent(inquiry || `Hola Jorge, quisiera consultar por: ${title}.`);
   catalogContact.href = whatsapp ? `https://wa.me/${whatsapp}?text=${message}` : catalogConfig.tiktok;
-  catalogContact.textContent = whatsapp ? 'Consultar por WhatsApp ↗' : 'Ir al perfil de TikTok ↗';
+  catalogContact.classList.toggle('vc-wa-contact', Boolean(whatsapp));
+  catalogContact.innerHTML = whatsapp ? whatsappIcon + '<span>Consultar por WhatsApp</span>' : 'Ir al perfil de TikTok ↗';
   catalogDialog.showModal();
 }
 
@@ -135,7 +147,7 @@ document.querySelector('#obras').addEventListener('click', event => {
       : `Mencioná «${title}» al consultar por el canal disponible.`;
     const price = card.querySelector('.product-price strong').textContent;
     const priceType = card.querySelector('.product-price span').textContent;
-    openCatalogDialog(button, title, description, `${price} · ${priceType}. Disponibilidad y pago por confirmar.`);
+    openCatalogDialog(button, title, description, `${price} · ${priceType}. Disponibilidad y pago por confirmar.`, `Hola Jorge, vi ${title} en Vibración Cinética y me interesa adquirirlo. ${price} (${priceType}). ¿Podrías confirmarme disponibilidad, precio final, formas de pago y opciones de envío?`);
   }
   if (button.matches('[data-payment]')) {
     openCatalogDialog(button, 'Medios de pago', 'Consultá por los medios de pago disponibles.', 'Yape y otros medios están por confirmar. La galería no procesa pagos.');
